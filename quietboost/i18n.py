@@ -132,6 +132,8 @@ EN = {
     "segundos seguidos sin juego/carga para volver a silencioso": "seconds in a row without a game/load before quiet",
     "true = la carga de CPU sostenida también activa el modo rendimiento":
         "true = sustained CPU load also turns on performance mode",
+    "mínimo para seguir en rendimiento por CPU (se usa la mitad de cpu_entrar_pct si es mayor)":
+        "minimum CPU load to stay in performance (half of cpu_entrar_pct is used if that's higher)",
     "los últimos juegos que activaron el modo rendimiento (los anota la app; para elegir en Ajustes)":
         "the last games that turned on performance mode (noted by the app; offered in Settings)",
     "auto (el idioma de Windows), es o en": "auto (Windows language), es or en",

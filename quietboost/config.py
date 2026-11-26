@@ -22,6 +22,7 @@ HELP = {
     "entrar_s": "segundos seguidos con juego/carga para pasar a rendimiento",
     "volver_s": "segundos seguidos sin juego/carga para volver a silencioso",
     "cpu_activa": "true = la carga de CPU sostenida también activa el modo rendimiento",
+    "cpu_seguir_pct": "mínimo para seguir en rendimiento por CPU (se usa la mitad de cpu_entrar_pct si es mayor)",
     "juegos_detectados": "los últimos juegos que activaron el modo rendimiento (los anota la app; para elegir en Ajustes)",
     "idioma": "auto (el idioma de Windows), es o en",
 }

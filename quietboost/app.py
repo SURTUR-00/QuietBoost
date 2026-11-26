@@ -160,7 +160,7 @@ class App:
         if self.cfg.changed_on_disk():  # guardado desde Ajustes (o a mano): un stat cada 2 s
             self._reload_config()
         ds = self.detector.s
-        s = self.sensors.sample(cpu_detail_above=min(ds.cpu_stay_pct, ds.cpu_enter_pct) if ds.cpu_enabled else None)
+        s = self.sensors.sample(cpu_detail_above=min(ds.cpu_stay_limit, ds.cpu_enter_pct) if ds.cpu_enabled else None)
         d = self.detector.update(s, t=time.monotonic())  # inmune a cambios de hora
         if d.changed:
             self.reason = d.reason

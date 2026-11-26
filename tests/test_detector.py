@@ -120,11 +120,26 @@ class DetectorTest(unittest.TestCase):
         # carga sostenida: entra
         changes = run(det, 40, 30, cpu=60, cpu_by_name={"ffmpeg.exe": 55})
         self.assertEqual([m for _, m in changes], [DEMANDING])
-        # baja a 15 %: sigue (umbral de permanencia 10 %)
-        self.assertEqual(run(det, 70, 90, cpu=15, cpu_by_name={"ffmpeg.exe": 12}), [])
+        # baja a 25 %: sigue (umbral de permanencia: máx(20 %, 30 % / 2) = 20 %)
+        self.assertEqual(run(det, 70, 90, cpu=25, cpu_by_name={"ffmpeg.exe": 22}), [])
         # baja a 3 %: sale tras el enfriamiento
         changes = run(det, 160, 70, cpu=3)
         self.assertEqual([m for _, m in changes], [EVERYDAY])
+
+    def test_cpu_signal_returns_with_background_noise(self):
+        # Caso real (0.1.1): señal de CPU al 50 %, una compilación la activa y después el PC "en reposo" marca
+        # 5-16 % (Claude, WMI, monitor del cooler). Antes no volvía nunca al silencioso; ahora a los ~60 s.
+        det = Detector(Settings(cpu_enabled=True, cpu_enter_pct=50, cpu_stay_pct=10))
+        changes = run(det, 0, 40, cpu=94, cpu_by_name={"zig.exe": 90})
+        self.assertEqual([m for _, m in changes], [DEMANDING])
+        noise = [7, 8, 5, 9, 16, 9, 12, 6]
+        changes = []
+        for i, t in enumerate(range(40, 200, 2)):
+            d = det.update(S(t, cpu=noise[i % len(noise)], cpu_by_name={"claude.exe": 4, "wmiprvse.exe": 3}))
+            if d.changed:
+                changes.append((t - 40, d.mode))
+        self.assertEqual([m for _, m in changes], [EVERYDAY])
+        self.assertTrue(56 <= changes[0][0] <= 62, changes)
 
     def test_cpu_signal_ignores_maintenance(self):
         det = Detector(Settings(cpu_enabled=True))

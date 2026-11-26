@@ -53,10 +53,17 @@ class Settings:
     cooldown_s: float = 60.0  # segundos seguidos sin señal para volver al modo silencioso
     cpu_enabled: bool = False  # carga de CPU sostenida como señal (además de los juegos)
     cpu_enter_pct: float = 30.0
-    cpu_stay_pct: float = 10.0  # mientras el modo rendimiento vino por CPU, sigue activo si la CPU está sobre esto
+    cpu_stay_pct: float = 20.0  # mínimo para seguir en rendimiento por CPU (ver cpu_stay_limit)
     allow: list = field(default_factory=list)  # procesos que siempre activan el modo rendimiento
     deny: list = field(default_factory=lambda: list(DEFAULT_DENY))
     cpu_ignore: list = field(default_factory=lambda: list(DEFAULT_CPU_IGNORE))
+
+    @property
+    def cpu_stay_limit(self):
+        """Mientras el modo rendimiento vino por CPU, sigue activo si la CPU supera esto: la mitad del umbral de
+        entrada, nunca menos de cpu_stay_pct. En la 0.1.1 era un 10 % fijo y un PC real "en reposo" marca 5-16 %
+        (navegador, monitores de hardware, WMI): cada pico reiniciaba la espera y no volvía nunca al silencioso."""
+        return max(self.cpu_stay_pct, self.cpu_enter_pct / 2)
 
 
 @dataclass
@@ -108,7 +115,7 @@ class Detector:
             ncpu_total = s.cpu  # % del total de la máquina
             ignored = sum(v for n, v in s.cpu_by_name.items() if n in ignore)
             load = max(0.0, ncpu_total - ignored)
-            limit = self.s.cpu_stay_pct if (self.mode == DEMANDING and self.cause == "cpu") else self.s.cpu_enter_pct
+            limit = self.s.cpu_stay_limit if (self.mode == DEMANDING and self.cause == "cpu") else self.s.cpu_enter_pct
             if load >= limit:
                 top = max(((n, v) for n, v in s.cpu_by_name.items() if n not in ignore), key=lambda kv: kv[1],
                           default=("", 0.0))

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.2 — 2026-11-26
+
+- **Fix: Performance mode triggered by CPU load now ends.** With the optional CPU signal on, a long compile switched
+  to Performance as expected, but QuietBoost stayed there afterwards: it kept Performance while total CPU load was
+  above a fixed 10 %, and a real PC "at rest" sits around 5–16 % (browser, hardware monitors, WMI), so every small
+  spike restarted the 60-second wait. Now it stays only while the load is above half the entry threshold (never
+  below 20 %), and goes back to Quiet about 60 s after the load ends. Game detection was not affected.
+
 ## 0.1.1 — 2026-11-26 (first public release)
 
 - **Automatic power plan:** *Quiet* (Power saver, 99 % maximum processor state: no boost) by default, and
