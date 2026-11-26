@@ -91,6 +91,9 @@ Nothing is sent anywhere: QuietBoost has no network code.
 
 ## Good to know
 
+- **No boost even while gaming?** Settings → Plans → *Performance mode* → maximum processor state **99 %** (or
+  `"rendimiento": {"max_cpu": 99}` in `config.json`). Games still get *Balanced* with EPP 0 (fast clock ramp-up),
+  just without boost: cooler and quieter, with fewer FPS where the CPU is the limit.
 - QuietBoost changes the **AC (plugged-in)** values only. On battery, Windows uses each plan's battery values.
 - If you change the power plan by hand, QuietBoost respects it until the next mode switch (and notes it in the log).
 - [DS HapticLink](https://github.com/SURTUR-00/DS-HapticLink) shows a "Windows is saving power" tip while *Power

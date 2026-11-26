@@ -57,6 +57,9 @@ conecta a internet.
 
 ## Bueno saber
 
+- **¿Sin boost ni siquiera al jugar?** Ajustes → Planes → *Modo rendimiento* → estado máximo **99 %** (o
+  `"rendimiento": {"max_cpu": 99}` en `config.json`). El juego sigue con *Equilibrado* y EPP 0 (el reloj sube
+  enseguida), solo que sin boost: más fresco y silencioso, con menos FPS donde la CPU es el límite.
 - Solo cambia los valores **enchufado (CA)**; con batería Windows usa los valores de batería de cada plan.
 - Si cambias el plan a mano, QuietBoost lo respeta hasta el próximo cambio de modo (y lo anota en el registro).
 - Si el PC solo tiene el plan *Equilibrado* (muchos portátiles), lo usa para los dos modos: el tope del 99 % sigue
