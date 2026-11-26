@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Build output (Nuitka): releases go to GitHub Releases, not the repository
+build/
+dist/
+build_log.txt
+*.build/
+*.dist/
+
+# Local data: tools/probe.py recordings list the programs running on your PC
+logs/
+*.log
+config.json
+estado.json
+
+# Release notes and published zips are kept outside the repository
+Publicado_GITHUB/
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini

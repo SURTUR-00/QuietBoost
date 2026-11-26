@@ -1,0 +1,9 @@
+# Python 3.14 (64-bit) en Windows
+pystray==0.19.5
+pillow==12.3.0
+customtkinter==6.0.0  # ventana de Ajustes
+darkdetect==0.8.0
+packaging==26.4
+
+# Solo para compilar
+Nuitka==4.3
